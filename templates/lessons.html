@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Lessons{% endblock %}
+{% block main %}
+<h1>Lessons</h1>
+<p class="lead">Start at the top. Each lesson builds on earlier ones, and you can read any of them at any time.</p>
+<ol class="course">
+{% for id in k.order %}{% set c = k.concepts[id] %}
+  <li>
+    <h2><a href="{{ url_for('lesson', topic=id) }}">{{ c.label }}</a></h2>
+    <p>{{ c.lesson.goal }}</p>
+    <p class="quiet">{{ 'Mastered' if tutor.mastered(l, id) else ('Lesson read' if id in l.read else 'Not read yet') }}{% if c.direct %}. Builds on: {% for p in c.direct %}{{ k.concepts[p].label }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
+  </li>
+{% endfor %}
+</ol>
+{% endblock %}

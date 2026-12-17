@@ -1,0 +1,56 @@
+{% extends 'base.html' %}{% from '_macros.html' import circuit, meters with context %}
+{% block title %}Practise{% endblock %}
+{% block main %}
+<div class="columns">
+<section class="work">
+  <p class="topic">{{ k.concepts[q.concept].label }}</p>
+  <h1>{{ q.text }}</h1>
+  <p class="quiet">{{ l.reason }}</p>
+  {{ circuit(q) }}
+  {% if not done %}
+  <form method="post" action="{{ url_for('answer') }}">
+    <input type="hidden" name="token" value="{{ token }}">
+    {% if q.options %}
+    <fieldset><legend>Your answer</legend>
+      {% for id, text, _, _ in q.options %}
+      <label class="option"><input type="radio" name="answer" value="{{ id }}" required {% if l.answer == id %}checked{% endif %}> {{ text }}</label>
+      {% endfor %}
+    </fieldset>
+    {% else %}
+    <label for="answer">Your answer in {{ {'V': 'volts (V)', 'A': 'amps (A)', 'Ω': 'ohms (Ω)'}[q.unit] }}</label>
+    <input id="answer" name="answer" inputmode="decimal" autocomplete="off" maxlength="20" required value="{{ l.answer }}" {% if l.error %}aria-invalid="true" aria-describedby="error"{% endif %}>
+    <p class="quiet">Round to two decimal places if you need to.</p>
+    {% endif %}
+    {% if l.error %}<p id="error" class="error" role="alert">{{ l.error }}</p>{% endif %}
+    <button>{{ 'Try again' if l.result else 'Check answer' }}</button>
+  </form>
+  {% endif %}
+  {% if l.result and not l.error %}
+  <div class="feedback {{ 'right' if l.result.correct else 'wrong' }}" role="status">
+    {% if l.result.correct %}
+    <h2>✓ Correct</h2><p>{{ q.worked or k.concepts[q.concept].explanation }}</p>
+    {% else %}
+    <h2>✗ Not quite{% if l.result.misconception %}: {{ k.misconceptions[l.result.misconception].label | lower }}{% endif %}</h2>
+    {% if done %}
+    <p><strong>Worked answer:</strong> {{ q.worked or k.concepts[q.concept].explanation }}</p>
+    {% elif l.result.misconception %}<p>{{ k.misconceptions[l.result.misconception].hint }}</p>
+    {% else %}<p>This does not match a mistake the tutor knows, so it will not guess at the cause. Start from {{ k.concepts[q.concept].formula }} and check each step.</p>{% endif %}
+    {% endif %}
+    {% if not l.result.correct %}
+    {% set topic = (k.misconceptions[l.result.misconception].lessons | first) if l.result.misconception else q.concept %}
+    <p><a href="{{ url_for('lesson', topic=topic) }}">Go back to the lesson: {{ k.concepts[topic].label }}</a></p>
+    {% endif %}
+    {% if steps %}
+    <details><summary>Why am I seeing this?</summary>
+      <ol class="steps">{% for kind, text in steps %}<li><span>{{ text }}</span><small>{{ kind }}</small></li>{% endfor %}</ol>
+    </details>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if done %}
+  <form method="post" action="{{ url_for('next_question') }}"><input type="hidden" name="token" value="{{ token }}"><button>Next question</button></form>
+  {% endif %}
+</section>
+<aside aria-label="Your progress"><h2>Your topics</h2>{{ meters(l, tutor) }}</aside>
+</div>
+{% endblock %}

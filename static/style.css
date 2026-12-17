@@ -1,0 +1,45 @@
+:root { --ink: #1b2430; --soft: #55606e; --line: #d5dae1; --page: #f5f7f9; --card: #fff; --main: #1f4fa3; --good: #176b3a; --good-bg: #ebf6ef; --bad: #9c3412; --bad-bg: #fdf2ec; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
+header { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; padding: .9rem max(1.25rem, calc((100% - 66rem) / 2)); background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--soft); text-decoration: none; padding: .3rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current] { color: var(--ink); border-color: var(--main); }
+main { max-width: 68.5rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.skip { position: absolute; left: -99rem; } .skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem; }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 .6rem; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 .7rem; } h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+.lead { font-size: 1.15rem; max-width: 42rem; } .quiet { color: var(--soft); font-size: .95rem; max-width: 42rem; }
+.intro { max-width: 42rem; padding: 2rem 0; } .intro h1 { font-size: 2.3rem; line-height: 1.15; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 2rem; align-items: start; }
+.columns.even { grid-template-columns: 1fr 1fr; margin: 1.5rem 0; }
+.work, aside, .card, .even > section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+.topic { margin: 0 0 .3rem; color: var(--main); font-weight: 600; }
+.circuit { display: block; width: 100%; max-width: 27rem; margin: 1rem 0; } .circuit text { font-size: 15px; fill: var(--soft); } .circuit .value { fill: var(--ink); font-weight: 600; }
+.wire, .cell, .arrow { fill: none; stroke: var(--ink); stroke-width: 2; } .thick { stroke-width: 6; } .arrow { stroke: var(--main); stroke-width: 2.5; } .part { fill: var(--card); stroke: var(--ink); stroke-width: 2; } .node { fill: var(--ink); }
+form { margin-top: 1rem; } label, legend { font-weight: 600; } fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+input[name=answer]:not([type=radio]) { display: block; width: 12rem; max-width: 100%; font: inherit; padding: .6rem .7rem; margin: .35rem 0; border: 1px solid #7b8694; border-radius: 6px; }
+input[aria-invalid] { border-color: var(--bad); } .error { color: var(--bad); font-weight: 600; margin: .4rem 0; }
+.option { display: block; font-weight: 400; padding: .6rem .8rem; margin-top: .5rem; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; } .option:hover { border-color: var(--main); }
+button, .button { display: inline-block; font: inherit; font-weight: 600; color: #fff; background: var(--main); border: 0; border-radius: 6px; padding: .65rem 1.3rem; cursor: pointer; text-decoration: none; } button:hover, .button:hover { background: #173d80; }
+.plain-button { background: none; color: var(--main); padding: .5rem 0; text-decoration: underline; } .plain-button:hover { background: none; color: var(--ink); }
+.feedback { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 8px; } .feedback p { margin: 0 0 .6rem; } .right { background: var(--good-bg); } .right h2 { color: var(--good); } .wrong { background: var(--bad-bg); } .wrong h2 { color: var(--bad); }
+summary { cursor: pointer; font-weight: 600; } .steps { margin: .7rem 0 0; padding-left: 1.3rem; } .steps li { margin-bottom: .5rem; } .steps small { display: block; color: var(--soft); }
+.meters, .plain { list-style: none; margin: 0; padding: 0; } .plain li { margin-bottom: .8rem; }
+.meters li { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; margin-bottom: .9rem; font-size: .95rem; line-height: 1.35; } .state { color: var(--soft); font-size: .85rem; } .mastered .state { color: var(--good); font-weight: 600; } .locked .name { color: var(--soft); }
+meter { grid-column: 1 / -1; width: 100%; height: .6rem; background: #e6eaef; border: 0; border-radius: 4px; overflow: hidden; } meter::-webkit-meter-bar { background: #e6eaef; border: 0; border-radius: 4px; height: .6rem; } meter::-webkit-meter-optimum-value { background: var(--main); } .mastered meter::-webkit-meter-optimum-value { background: var(--good); } meter::-moz-meter-bar { background: var(--main); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; } .formula { font-size: 1.15rem; font-weight: 600; margin: 0 0 .5rem; } .card ul { margin: 0; padding-left: 1.2rem; }
+@media (max-width: 50rem) { .columns, .columns.even { grid-template-columns: minmax(0, 1fr); } .intro h1 { font-size: 1.8rem; } }
+.second { margin-left: 1rem; }
+.end { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.hide { position: absolute; left: -99rem; }
+.course { max-width: 46rem; margin: 1.5rem 0; padding-left: 1.6rem; } .course li { padding: 0 0 1rem .4rem; } .course h2 { margin: 0; } .course p { margin: .15rem 0; } .course li::marker { font-weight: 700; color: var(--main); }
+.columns.lesson { grid-template-columns: minmax(0, 1fr) 25rem; margin: 1.5rem 0; } .lesson .card + .card { margin-top: 1.5rem; }
+.ideas { margin: 0; padding-left: 1.3rem; } .ideas li::marker { font-weight: 700; color: var(--main); } .ideas h2 { margin: 0; } .ideas p { margin: .2rem 0 1rem; max-width: 38rem; } .key { margin: 0; padding: .8rem 1rem; background: #e8eef9; border-radius: 6px; }
+#try table { width: 100%; border-collapse: collapse; } #try th, #try td { padding: .4rem 0; border-bottom: 1px solid var(--line); } #try th { text-align: left; font-weight: 400; } #try td { text-align: right; font-weight: 600; }
+.dials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; } .dials label { font-size: .95rem; } .dials input, .dials select { display: block; width: 100%; font: inherit; padding: .45rem .5rem; margin-top: .25rem; border: 1px solid #7b8694; border-radius: 6px; background: var(--card); } .dials button, .dials .error { grid-column: 1 / -1; }
+.quiet-button { color: var(--main); background: #e8eef9; } .quiet-button:hover { color: #fff; }
+@media (max-width: 60rem) { .columns.lesson { grid-template-columns: minmax(0, 1fr); } }
+main a:not(.button) { color: var(--main); } main a:not(.button):hover { color: var(--ink); }

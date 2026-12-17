@@ -1,0 +1,2332 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/circuits-tutor/circuits"
+         xmlns="http://www.semanticweb.org/circuits-tutor/circuits#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/circuits-tutor/circuits"/>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <owl:inverseOf rdf:resource="#isPrerequisiteOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <owl:inverseOf rdf:resource="#hasPrerequisite"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#testsConcept">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <owl:inverseOf rdf:resource="#testedBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#testedBy">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Question"/>
+  <owl:inverseOf rdf:resource="#testsConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aboutConcept">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCircuit">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Circuit"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasType">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#NumericQuestion"/>
+  <rdfs:range rdf:resource="#QuestionType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasErrorPattern">
+  <rdfs:domain rdf:resource="#QuestionType"/>
+  <rdfs:range rdf:resource="#ErrorPattern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasOption">
+  <rdfs:domain rdf:resource="#ChoiceQuestion"/>
+  <rdfs:range rdf:resource="#AnswerOption"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indicates">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ErrorPattern"/>
+        <rdf:Description rdf:about="#AnswerOption"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#asksFor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#QuestionType"/>
+  <rdfs:range rdf:resource="#Quantity"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#measuredIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Quantity"/>
+  <rdfs:range rdf:resource="#Unit"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#showsMisconception">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasLesson">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Lesson"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasStep">
+  <rdfs:domain rdf:resource="#Lesson"/>
+  <rdfs:range rdf:resource="#LessonStep"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasWorkedExample">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Lesson"/>
+  <rdfs:range rdf:resource="#WorkedExample"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExampleStep">
+  <rdfs:domain rdf:resource="#WorkedExample"/>
+  <rdfs:range rdf:resource="#ExampleStep"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesMethod">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#WorkedExample"/>
+  <rdfs:range rdf:resource="#QuestionType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#illustratedBy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Lesson"/>
+  <rdfs:range rdf:resource="#Circuit"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#needsReview">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#showsMisconception"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#aboutConcept"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#receivesHint">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Hint"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#showsMisconception"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#hasHint"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendedLesson">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Lesson"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#needsReview"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#hasLesson"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendedQuestion">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Question"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#needsReview"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#testedBy"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mayNeedFoundation">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#needsReview"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#hasPrerequisite"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#canReveal">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#hasType"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#hasErrorPattern"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#indicates"/>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#hasOption"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#indicates"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#formulaText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#explanation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#questionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#learningGoal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Lesson"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tryPrompt">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Lesson"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stepTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LessonStep"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stepText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#LessonStep"/>
+        <rdf:Description rdf:about="#ExampleStep"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stepNumber">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#LessonStep"/>
+        <rdf:Description rdf:about="#ExampleStep"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exampleText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#WorkedExample"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#givenVoltage">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#NumericQuestion"/>
+        <rdf:Description rdf:about="#WorkedExample"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#givenCurrent">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#NumericQuestion"/>
+        <rdf:Description rdf:about="#WorkedExample"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#givenR1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#NumericQuestion"/>
+        <rdf:Description rdf:about="#WorkedExample"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#givenR2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#NumericQuestion"/>
+        <rdf:Description rdf:about="#WorkedExample"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#solutionRule">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#QuestionType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#workedSolution">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#QuestionType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#errorRule">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErrorPattern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#optionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AnswerOption"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isCorrect">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AnswerOption"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#unitSymbol">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Unit"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Concept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasLesson"/>
+      <owl:onClass rdf:resource="#Lesson"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasHint"/>
+      <owl:onClass rdf:resource="#Hint"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aboutConcept"/>
+      <owl:onClass rdf:resource="#Concept"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Question">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCircuit"/>
+      <owl:onClass rdf:resource="#Circuit"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#testsConcept"/>
+      <owl:onClass rdf:resource="#Concept"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Circuit">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#QuestionType">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasErrorPattern"/>
+      <owl:someValuesFrom rdf:resource="#ErrorPattern"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ErrorPattern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates"/>
+      <owl:onClass rdf:resource="#Misconception"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AnswerOption">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Quantity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Unit">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Lesson">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasStep"/>
+      <owl:onClass rdf:resource="#LessonStep"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#LessonStep">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkedExample">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#usesMethod"/>
+      <owl:onClass rdf:resource="#QuestionType"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasExampleStep"/>
+      <owl:onClass rdf:resource="#ExampleStep"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ExampleStep">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FormulaMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CircuitMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptualMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleResistorCircuit">
+  <rdfs:subClassOf rdf:resource="#Circuit"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SeriesCircuit">
+  <rdfs:subClassOf rdf:resource="#Circuit"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ParallelCircuit">
+  <rdfs:subClassOf rdf:resource="#Circuit"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OpenCircuit">
+  <rdfs:subClassOf rdf:resource="#Circuit"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NumericQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:disjointWith rdf:resource="#ChoiceQuestion"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasType"/>
+      <owl:onClass rdf:resource="#QuestionType"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ChoiceQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasOption"/>
+      <owl:onClass rdf:resource="#AnswerOption"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#FoundationConcept">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Concept"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isPrerequisiteOf"/>
+          <owl:someValuesFrom rdf:resource="#Concept"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SeriesQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCircuit"/>
+          <owl:someValuesFrom rdf:resource="#SeriesCircuit"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ParallelQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCircuit"/>
+          <owl:someValuesFrom rdf:resource="#ParallelCircuit"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#DiagnosticQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#canReveal"/>
+          <owl:someValuesFrom rdf:resource="#Misconception"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LearnerNeedingReview">
+  <rdfs:subClassOf rdf:resource="#Learner"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Learner"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#needsReview"/>
+          <owl:someValuesFrom rdf:resource="#Concept"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Volt">
+  <rdf:type rdf:resource="#Unit"/>
+  <unitSymbol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V</unitSymbol>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Voltage">
+  <rdf:type rdf:resource="#Quantity"/>
+  <measuredIn rdf:resource="#Volt"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ampere">
+  <rdf:type rdf:resource="#Unit"/>
+  <unitSymbol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</unitSymbol>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Current">
+  <rdf:type rdf:resource="#Quantity"/>
+  <measuredIn rdf:resource="#Ampere"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ohm">
+  <rdf:type rdf:resource="#Unit"/>
+  <unitSymbol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ω</unitSymbol>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Resistance">
+  <rdf:type rdf:resource="#Quantity"/>
+  <measuredIn rdf:resource="#Ohm"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SingleResistorDiagram">
+  <rdf:type rdf:resource="#SingleResistorCircuit"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SeriesDiagram">
+  <rdf:type rdf:resource="#SeriesCircuit"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParallelDiagram">
+  <rdf:type rdf:resource="#ParallelCircuit"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OpenSwitchDiagram">
+  <rdf:type rdf:resource="#OpenCircuit"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BatteryAloneDiagram">
+  <rdf:type rdf:resource="#OpenCircuit"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircuitBasics">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasLesson rdf:resource="#Lesson_CircuitBasics"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A closed loop, a battery and a component</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Current flows only in a closed loop. The battery's voltage drives it and resistance opposes it.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Circuit basics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OhmsLaw">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#CircuitBasics"/>
+  <hasLesson rdf:resource="#Lesson_OhmsLaw"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The voltage across a resistor equals the current through it multiplied by its resistance.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ohm's law</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RearrangingOhmsLaw">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#OhmsLaw"/>
+  <hasLesson rdf:resource="#Lesson_RearrangingOhmsLaw"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R and R = V ÷ I</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To find current or resistance, divide the voltage by the quantity you already know.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rearranging Ohm's law</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SeriesResistance">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#OhmsLaw"/>
+  <hasLesson rdf:resource="#Lesson_SeriesResistance"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = R1 + R2</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In series there is one path, so the current passes through every resistor and the resistances add.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Series resistance</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParallelResistance">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#SeriesResistance"/>
+  <hasLesson rdf:resource="#Lesson_ParallelResistance"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1 ÷ R total = 1 ÷ R1 + 1 ÷ R2</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In parallel there is more than one path, so the total is smaller than the smallest resistor.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parallel resistance</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SeriesCurrent">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#RearrangingOhmsLaw"/>
+  <hasPrerequisite rdf:resource="#SeriesResistance"/>
+  <hasLesson rdf:resource="#Lesson_SeriesCurrent"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ (R1 + R2)</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the total resistance first. The same current flows at every point in the loop.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Current in a series circuit</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParallelCurrent">
+  <rdf:type rdf:resource="#Concept"/>
+  <hasPrerequisite rdf:resource="#RearrangingOhmsLaw"/>
+  <hasPrerequisite rdf:resource="#ParallelResistance"/>
+  <hasLesson rdf:resource="#Lesson_ParallelCurrent"/>
+  <formulaText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R total</formulaText>
+  <explanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the total resistance first, then divide the supply voltage by it.</explanation>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Total current in a parallel circuit</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_ConfusedVoltageAndCurrent">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One of these flows through a component and the other is measured between two points. Which is which?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ConfusedVoltageAndCurrent">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <aboutConcept rdf:resource="#CircuitBasics"/>
+  <hasHint rdf:resource="#Hint_ConfusedVoltageAndCurrent"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mixes up voltage and current</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_CurrentFlowsToGap">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Charge would have to pile up at the gap. Can it keep flowing in one part of a single loop if it has stopped in another?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CurrentFlowsToGap">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <aboutConcept rdf:resource="#CircuitBasics"/>
+  <hasHint rdf:resource="#Hint_CurrentFlowsToGap"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thinks current can flow as far as a gap</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_DividedInsteadOfMultiplied">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You divided the two values. If the current doubles through the same resistor, what should happen to the voltage?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DividedInsteadOfMultiplied">
+  <rdf:type rdf:resource="#FormulaMisconception"/>
+  <aboutConcept rdf:resource="#OhmsLaw"/>
+  <hasHint rdf:resource="#Hint_DividedInsteadOfMultiplied"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divided instead of multiplying</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_MultipliedInsteadOfDivided">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You multiplied by the voltage. Start from V = I × R and get the quantity you want on its own. What do you have to do to both sides?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MultipliedInsteadOfDivided">
+  <rdf:type rdf:resource="#FormulaMisconception"/>
+  <aboutConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasHint rdf:resource="#Hint_MultipliedInsteadOfDivided"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiplied instead of dividing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_InvertedDivision">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You chose division, but check the order. Should a bigger voltage make this answer bigger or smaller?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InvertedDivision">
+  <rdf:type rdf:resource="#FormulaMisconception"/>
+  <aboutConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasHint rdf:resource="#Hint_InvertedDivision"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divided the wrong way round</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_UsedParallelRule">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace the loop with your finger. Is there ever a point where the current can choose between two paths?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UsedParallelRule">
+  <rdf:type rdf:resource="#CircuitMisconception"/>
+  <aboutConcept rdf:resource="#SeriesResistance"/>
+  <hasHint rdf:resource="#Hint_UsedParallelRule"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Used the parallel rule on a series circuit</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_UsedSeriesRule">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You added the resistors. Adding a second path gives the current another way round. Should that raise or lower the total resistance?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UsedSeriesRule">
+  <rdf:type rdf:resource="#CircuitMisconception"/>
+  <aboutConcept rdf:resource="#ParallelResistance"/>
+  <hasHint rdf:resource="#Hint_UsedSeriesRule"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Used the series rule on a parallel circuit</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_ForgotFinalReciprocal">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your working is nearly there. The sum you found is 1 ÷ R total. What is left to do?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ForgotFinalReciprocal">
+  <rdf:type rdf:resource="#CircuitMisconception"/>
+  <aboutConcept rdf:resource="#ParallelResistance"/>
+  <hasHint rdf:resource="#Hint_ForgotFinalReciprocal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stopped before the final reciprocal</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_AveragedResistors">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You found the average of the two resistors. Think about what the current meets on its way round this circuit.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AveragedResistors">
+  <rdf:type rdf:resource="#CircuitMisconception"/>
+  <aboutConcept rdf:resource="#SeriesResistance"/>
+  <hasHint rdf:resource="#Hint_AveragedResistors"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Averaged the resistors</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_IgnoredAResistor">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your answer uses only one of the resistors. Which resistors affect the current leaving the battery?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IgnoredAResistor">
+  <rdf:type rdf:resource="#CircuitMisconception"/>
+  <aboutConcept rdf:resource="#SeriesResistance"/>
+  <hasHint rdf:resource="#Hint_IgnoredAResistor"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Left out one resistor</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_BatteryGivesConstantCurrent">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A battery keeps the voltage steady. If the voltage stays the same and the resistance goes up, is it easier or harder for current to flow?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BatteryGivesConstantCurrent">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <aboutConcept rdf:resource="#CircuitBasics"/>
+  <hasHint rdf:resource="#Hint_BatteryGivesConstantCurrent"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thinks a battery always supplies the same current</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_CurrentIsUsedUp">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Charge is not used up. If less current left a resistor than entered it, where would the extra charge go?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CurrentIsUsedUp">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <aboutConcept rdf:resource="#CircuitBasics"/>
+  <hasHint rdf:resource="#Hint_CurrentIsUsedUp"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thinks current is used up by components</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_MoreResistorsMoreResistance">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Think of opening a second checkout in a busy shop. Does another path make it harder or easier to get through?</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MoreResistorsMoreResistance">
+  <rdf:type rdf:resource="#ConceptualMisconception"/>
+  <aboutConcept rdf:resource="#ParallelResistance"/>
+  <hasHint rdf:resource="#Hint_MoreResistorsMoreResistance"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thinks extra resistors always raise the total</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_DividedInsteadOfMultiplied_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#DividedInsteadOfMultiplied"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I / R1</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_DividedInsteadOfMultiplied_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#DividedInsteadOfMultiplied"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1 / I</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Voltage"/>
+  <hasErrorPattern rdf:resource="#FindVoltage_DividedInsteadOfMultiplied_1"/>
+  <hasErrorPattern rdf:resource="#FindVoltage_DividedInsteadOfMultiplied_2"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I * R1</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R = {I} × {R1} = {answer} V</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindVoltage"/>
+  <testsConcept rdf:resource="#OhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 2 A flows through a 6 Ω resistor. What is the voltage across it?</questionText>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</givenCurrent>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindVoltage"/>
+  <testsConcept rdf:resource="#OhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 3 A flows through a 5 Ω resistor. What is the voltage across it?</questionText>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</givenCurrent>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindVoltage"/>
+  <testsConcept rdf:resource="#OhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 0.5 A flows through a 12 Ω resistor. What is the voltage across it?</questionText>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</givenCurrent>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindVoltage_4">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindVoltage"/>
+  <testsConcept rdf:resource="#OhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 0.25 A flows through a 48 Ω resistor. What is the voltage across it?</questionText>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.25</givenCurrent>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">48.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent_MultipliedInsteadOfDivided_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#MultipliedInsteadOfDivided"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V * R1</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent_InvertedDivision_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#InvertedDivision"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1 / V</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Current"/>
+  <hasErrorPattern rdf:resource="#FindCurrent_MultipliedInsteadOfDivided_1"/>
+  <hasErrorPattern rdf:resource="#FindCurrent_InvertedDivision_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / R1</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R = {V} ÷ {R1} = {answer} A</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindCurrent"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 4 Ω resistor is connected to a 12 V battery. What current flows through it?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindCurrent"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 18 Ω resistor is connected to a 9 V battery. What current flows through it?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindCurrent_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindCurrent"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 46 Ω resistor is connected to a 230 V battery. What current flows through it?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">230.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">46.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance_MultipliedInsteadOfDivided_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#MultipliedInsteadOfDivided"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V * I</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance_InvertedDivision_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#InvertedDivision"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I / V</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Resistance"/>
+  <hasErrorPattern rdf:resource="#FindResistance_MultipliedInsteadOfDivided_1"/>
+  <hasErrorPattern rdf:resource="#FindResistance_InvertedDivision_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / I</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R = V ÷ I = {V} ÷ {I} = {answer} Ω</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindResistance"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 2 A flows through a resistor with 12 V across it. What is its resistance?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenVoltage>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</givenCurrent>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindResistance"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 0.5 A flows through a resistor with 6 V across it. What is its resistance?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenVoltage>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</givenCurrent>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindResistance_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindResistance"/>
+  <testsConcept rdf:resource="#RearrangingOhmsLaw"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 2.5 A flows through a resistor with 230 V across it. What is its resistance?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">230.0</givenVoltage>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</givenCurrent>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_UsedParallelRule_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#UsedParallelRule"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 * R2 / (R1 + R2))</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_AveragedResistors_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#AveragedResistors"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 + R2) / 2</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Resistance"/>
+  <hasErrorPattern rdf:resource="#FindSeriesTotal_UsedParallelRule_1"/>
+  <hasErrorPattern rdf:resource="#FindSeriesTotal_AveragedResistors_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 + R2)</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = R1 + R2 = {R1} + {R2} = {answer} Ω</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesTotal"/>
+  <testsConcept rdf:resource="#SeriesResistance"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 4 Ω and a 8 Ω resistor are connected in series. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesTotal"/>
+  <testsConcept rdf:resource="#SeriesResistance"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 10 Ω and a 15 Ω resistor are connected in series. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesTotal"/>
+  <testsConcept rdf:resource="#SeriesResistance"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 2.5 Ω and a 7.5 Ω resistor are connected in series. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.5</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesTotal_4">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesTotal"/>
+  <testsConcept rdf:resource="#SeriesResistance"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 47 Ω and a 68 Ω resistor are connected in series. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">68.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_UsedSeriesRule_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#UsedSeriesRule"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 + R2)</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_ForgotFinalReciprocal_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#ForgotFinalReciprocal"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1 / R1 + 1 / R2</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Resistance"/>
+  <hasErrorPattern rdf:resource="#FindParallelTotal_UsedSeriesRule_1"/>
+  <hasErrorPattern rdf:resource="#FindParallelTotal_ForgotFinalReciprocal_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 * R2 / (R1 + R2))</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1 ÷ R total = 1 ÷ {R1} + 1 ÷ {R2}, so R total = {answer} Ω</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelTotal"/>
+  <testsConcept rdf:resource="#ParallelResistance"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 6 Ω and a 6 Ω resistor are connected in parallel. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelTotal"/>
+  <testsConcept rdf:resource="#ParallelResistance"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 3 Ω and a 6 Ω resistor are connected in parallel. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelTotal"/>
+  <testsConcept rdf:resource="#ParallelResistance"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 20 Ω and a 30 Ω resistor are connected in parallel. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelTotal_4">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelTotal"/>
+  <testsConcept rdf:resource="#ParallelResistance"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 47 Ω and a 68 Ω resistor are connected in parallel. What is the total resistance?</questionText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">68.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_UsedParallelRule_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#UsedParallelRule"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / (R1 * R2 / (R1 + R2))</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_IgnoredAResistor_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#IgnoredAResistor"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / R1</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_IgnoredAResistor_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#IgnoredAResistor"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / R2</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_MultipliedInsteadOfDivided_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#MultipliedInsteadOfDivided"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V * (R1 + R2)</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_InvertedDivision_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#InvertedDivision"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 + R2) / V</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Current"/>
+  <hasErrorPattern rdf:resource="#FindSeriesCurrent_UsedParallelRule_1"/>
+  <hasErrorPattern rdf:resource="#FindSeriesCurrent_IgnoredAResistor_1"/>
+  <hasErrorPattern rdf:resource="#FindSeriesCurrent_IgnoredAResistor_2"/>
+  <hasErrorPattern rdf:resource="#FindSeriesCurrent_MultipliedInsteadOfDivided_1"/>
+  <hasErrorPattern rdf:resource="#FindSeriesCurrent_InvertedDivision_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / (R1 + R2)</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = {R1} + {R2}, so I = {V} ÷ ({R1} + {R2}) = {answer} A</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesCurrent"/>
+  <testsConcept rdf:resource="#SeriesCurrent"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 2 Ω and a 4 Ω resistor are in series with a 12 V battery. What current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesCurrent"/>
+  <testsConcept rdf:resource="#SeriesCurrent"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 10 Ω and a 20 Ω resistor are in series with a 9 V battery. What current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindSeriesCurrent_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindSeriesCurrent"/>
+  <testsConcept rdf:resource="#SeriesCurrent"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 15 Ω and a 33 Ω resistor are in series with a 24 V battery. What current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_UsedSeriesRule_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#UsedSeriesRule"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / (R1 + R2)</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_IgnoredAResistor_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#IgnoredAResistor"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / R1</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_IgnoredAResistor_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#IgnoredAResistor"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / R2</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_MultipliedInsteadOfDivided_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#MultipliedInsteadOfDivided"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V * (R1 * R2 / (R1 + R2))</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_InvertedDivision_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicates rdf:resource="#InvertedDivision"/>
+  <errorRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(R1 * R2 / (R1 + R2)) / V</errorRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent">
+  <rdf:type rdf:resource="#QuestionType"/>
+  <asksFor rdf:resource="#Current"/>
+  <hasErrorPattern rdf:resource="#FindParallelCurrent_UsedSeriesRule_1"/>
+  <hasErrorPattern rdf:resource="#FindParallelCurrent_IgnoredAResistor_1"/>
+  <hasErrorPattern rdf:resource="#FindParallelCurrent_IgnoredAResistor_2"/>
+  <hasErrorPattern rdf:resource="#FindParallelCurrent_MultipliedInsteadOfDivided_1"/>
+  <hasErrorPattern rdf:resource="#FindParallelCurrent_InvertedDivision_1"/>
+  <solutionRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V / (R1 * R2 / (R1 + R2))</solutionRule>
+  <workedSolution rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R1 + V ÷ R2 = {V} ÷ {R1} + {V} ÷ {R2} = {answer} A</workedSolution>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_1">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelCurrent"/>
+  <testsConcept rdf:resource="#ParallelCurrent"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 6 Ω and a 3 Ω resistor are in parallel across a 12 V battery. What total current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_2">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelCurrent"/>
+  <testsConcept rdf:resource="#ParallelCurrent"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 20 Ω and a 30 Ω resistor are in parallel across a 6 V battery. What total current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindParallelCurrent_3">
+  <rdf:type rdf:resource="#NumericQuestion"/>
+  <hasType rdf:resource="#FindParallelCurrent"/>
+  <testsConcept rdf:resource="#ParallelCurrent"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 15 Ω and a 33 Ω resistor are in parallel across a 24 V battery. What total current leaves the battery?</questionText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsVoltage_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The energy transferred by each unit of charge between two points</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsVoltage_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#ConfusedVoltageAndCurrent"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The amount of charge passing a point each second</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsVoltage_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How strongly a component opposes current</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsVoltage">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#CircuitBasics"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <hasOption rdf:resource="#BasicsVoltage_1"/>
+  <hasOption rdf:resource="#BasicsVoltage_2"/>
+  <hasOption rdf:resource="#BasicsVoltage_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which of these describes voltage?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsOpenSwitch_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nowhere in the circuit</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsOpenSwitch_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#CurrentFlowsToGap"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">From the battery as far as the switch</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsOpenSwitch_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All the way round the circuit</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsOpenSwitch">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#CircuitBasics"/>
+  <hasCircuit rdf:resource="#OpenSwitchDiagram"/>
+  <hasOption rdf:resource="#BasicsOpenSwitch_1"/>
+  <hasOption rdf:resource="#BasicsOpenSwitch_2"/>
+  <hasOption rdf:resource="#BasicsOpenSwitch_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The switch in this circuit is open. Where does current flow?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsMoreResistance_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It decreases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsMoreResistance_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#BatteryGivesConstantCurrent"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It stays the same</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsMoreResistance_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It increases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsMoreResistance">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#CircuitBasics"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <hasOption rdf:resource="#BasicsMoreResistance_1"/>
+  <hasOption rdf:resource="#BasicsMoreResistance_2"/>
+  <hasOption rdf:resource="#BasicsMoreResistance_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The resistor is swapped for one with a larger resistance. The battery stays the same. What happens to the current?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsReturn_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is the same</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsReturn_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#CurrentIsUsedUp"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is smaller</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsReturn_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is larger</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsReturn">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#CircuitBasics"/>
+  <hasCircuit rdf:resource="#SingleResistorDiagram"/>
+  <hasOption rdf:resource="#BasicsReturn_1"/>
+  <hasOption rdf:resource="#BasicsReturn_2"/>
+  <hasOption rdf:resource="#BasicsReturn_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How does the current returning to the battery compare with the current leaving it?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsBatteryAlone_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There is a voltage across it but no current</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsBatteryAlone_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#ConfusedVoltageAndCurrent"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There is no voltage because there is no current</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsBatteryAlone_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There is a current but no voltage</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicsBatteryAlone">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#CircuitBasics"/>
+  <hasCircuit rdf:resource="#BatteryAloneDiagram"/>
+  <hasOption rdf:resource="#BasicsBatteryAlone_1"/>
+  <hasOption rdf:resource="#BasicsBatteryAlone_2"/>
+  <hasOption rdf:resource="#BasicsBatteryAlone_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nothing is connected to this battery. What is true?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddResistor_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It decreases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddResistor_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#BatteryGivesConstantCurrent"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It stays the same</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddResistor_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It increases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddResistor">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#SeriesCurrent"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <hasOption rdf:resource="#ChoiceAddResistor_1"/>
+  <hasOption rdf:resource="#ChoiceAddResistor_2"/>
+  <hasOption rdf:resource="#ChoiceAddResistor_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A second resistor is added in series with the first. The battery stays the same. What happens to the current from the battery?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceCurrentAlongLoop_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is the same</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceCurrentAlongLoop_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#CurrentIsUsedUp"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is smaller</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceCurrentAlongLoop_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is larger</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceCurrentAlongLoop">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#SeriesCurrent"/>
+  <hasCircuit rdf:resource="#SeriesDiagram"/>
+  <hasOption rdf:resource="#ChoiceCurrentAlongLoop_1"/>
+  <hasOption rdf:resource="#ChoiceCurrentAlongLoop_2"/>
+  <hasOption rdf:resource="#ChoiceCurrentAlongLoop_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How does the current after the second resistor compare with the current before the first?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddBranch_1">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It decreases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddBranch_2">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <indicates rdf:resource="#MoreResistorsMoreResistance"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It increases</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddBranch_3">
+  <rdf:type rdf:resource="#AnswerOption"/>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It stays the same</optionText>
+  <isCorrect rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrect>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ChoiceAddBranch">
+  <rdf:type rdf:resource="#ChoiceQuestion"/>
+  <testsConcept rdf:resource="#ParallelResistance"/>
+  <hasCircuit rdf:resource="#ParallelDiagram"/>
+  <hasOption rdf:resource="#ChoiceAddBranch_1"/>
+  <hasOption rdf:resource="#ChoiceAddBranch_2"/>
+  <hasOption rdf:resource="#ChoiceAddBranch_3"/>
+  <difficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficulty>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A second resistor is added in parallel with the first. What happens to the total resistance?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A circuit is a loop</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Current needs a complete path from one side of the battery to the other. Open a switch or break a wire and the current stops everywhere in the loop, not only at the gap.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Current is a flow of charge</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Current is how much charge passes a point each second. It is measured in amps (A). In a single loop it is the same at every point. Components do not use it up.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Voltage is energy for each unit of charge</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Voltage, also called potential difference, is the energy transferred by each unit of charge between two points. It is measured in volts (V). A battery has a voltage even when nothing is connected to it.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resistance opposes current</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resistance is how strongly a component opposes current. It is measured in ohms (Ω). With the same battery, more resistance means less current.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics_5">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A picture that helps</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Think of water pumped round a loop of pipe. The pump is like the battery, the flow is like the current, and a narrow section is like a resistor. The picture has limits: a cut pipe leaks, but a cut wire simply stops the current.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_CircuitBasics">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#SingleResistorDiagram"/>
+  <hasStep rdf:resource="#Lesson_CircuitBasics_1"/>
+  <hasStep rdf:resource="#Lesson_CircuitBasics_2"/>
+  <hasStep rdf:resource="#Lesson_CircuitBasics_3"/>
+  <hasStep rdf:resource="#Lesson_CircuitBasics_4"/>
+  <hasStep rdf:resource="#Lesson_CircuitBasics_5"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Say what voltage, current and resistance are, and why a circuit must be a closed loop.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict first: what happens to the current if you double the resistance? Then open the switch.</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_OhmsLaw_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The pattern</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Double the current through a resistor and the voltage across it doubles too. The two stay in proportion.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_OhmsLaw_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The law</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The resistance is what links them: voltage = current × resistance, or V = I × R.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_OhmsLaw_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Units</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use amps and ohms to get volts. If a question gives milliamps or kilohms, convert them first: 500 mA is 0.5 A and 2 kΩ is 2000 Ω.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_OhmsLaw_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When it works</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R gives this steady pattern when the resistance stays the same. A filament lamp gets hot, so its resistance changes and the pattern bends.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_OhmsLaw">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#SingleResistorDiagram"/>
+  <hasStep rdf:resource="#Lesson_OhmsLaw_1"/>
+  <hasStep rdf:resource="#Lesson_OhmsLaw_2"/>
+  <hasStep rdf:resource="#Lesson_OhmsLaw_3"/>
+  <hasStep rdf:resource="#Lesson_OhmsLaw_4"/>
+  <hasWorkedExample rdf:resource="#Example_OhmsLaw"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use V = I × R to find the voltage across a resistor.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict first: if you double the voltage, what happens to the current?</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_OhmsLaw_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You know the current and the resistance, and you want the voltage.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_OhmsLaw_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_OhmsLaw_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = 1.5 × 8 = {answer} V</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_OhmsLaw">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindVoltage"/>
+  <hasExampleStep rdf:resource="#Example_OhmsLaw_1"/>
+  <hasExampleStep rdf:resource="#Example_OhmsLaw_2"/>
+  <hasExampleStep rdf:resource="#Example_OhmsLaw_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A current of 1.5 A flows through an 8 Ω resistor. What is the voltage across it?</exampleText>
+  <givenCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.5</givenCurrent>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_RearrangingOhmsLaw_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keep both sides equal</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R says the two sides are the same. If you divide one side by something, divide the other side by it too.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_RearrangingOhmsLaw_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To find the current</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divide both sides by R. The R on the right cancels, leaving I = V ÷ R.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_RearrangingOhmsLaw_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To find the resistance</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divide both sides by I. The I on the right cancels, leaving R = V ÷ I.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_RearrangingOhmsLaw_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check it makes sense</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Voltage goes on top both times. A bigger voltage should give a bigger current, and a bigger resistance should give a smaller one.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_RearrangingOhmsLaw">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#SingleResistorDiagram"/>
+  <hasStep rdf:resource="#Lesson_RearrangingOhmsLaw_1"/>
+  <hasStep rdf:resource="#Lesson_RearrangingOhmsLaw_2"/>
+  <hasStep rdf:resource="#Lesson_RearrangingOhmsLaw_3"/>
+  <hasStep rdf:resource="#Lesson_RearrangingOhmsLaw_4"/>
+  <hasWorkedExample rdf:resource="#Example_RearrangingOhmsLaw"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rearrange V = I × R to find current or resistance.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Set the voltage to 10 V. Which resistance gives a current of 2 A? Work it out, then check.</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_RearrangingOhmsLaw_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You know the voltage and the resistance, and you want the current.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_RearrangingOhmsLaw_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">V = I × R, so I = V ÷ R</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_RearrangingOhmsLaw_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = 10 ÷ 5 = {answer} A</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_RearrangingOhmsLaw">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindCurrent"/>
+  <hasExampleStep rdf:resource="#Example_RearrangingOhmsLaw_1"/>
+  <hasExampleStep rdf:resource="#Example_RearrangingOhmsLaw_2"/>
+  <hasExampleStep rdf:resource="#Example_RearrangingOhmsLaw_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 5 Ω resistor is connected to a 10 V battery. What current flows?</exampleText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</givenR1>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesResistance_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One path</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In a series circuit the components are joined end to end. There is only one way round.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesResistance_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The resistances add</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The current has to pass through every resistor, so each one adds to the total: R total = R1 + R2.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesResistance_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check it makes sense</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The total must be bigger than either resistor on its own.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesResistance">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#SeriesDiagram"/>
+  <hasStep rdf:resource="#Lesson_SeriesResistance_1"/>
+  <hasStep rdf:resource="#Lesson_SeriesResistance_2"/>
+  <hasStep rdf:resource="#Lesson_SeriesResistance_3"/>
+  <hasWorkedExample rdf:resource="#Example_SeriesResistance"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recognise a series circuit and find its total resistance.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict first: if you increase R2, what happens to the total resistance and the current?</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesResistance_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There is one path, so the resistances add.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesResistance_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = R1 + R2</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesResistance_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = 5 + 7 = {answer} Ω</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesResistance">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindSeriesTotal"/>
+  <hasExampleStep rdf:resource="#Example_SeriesResistance_1"/>
+  <hasExampleStep rdf:resource="#Example_SeriesResistance_2"/>
+  <hasExampleStep rdf:resource="#Example_SeriesResistance_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 5 Ω and a 7 Ω resistor are in series. What is the total resistance?</exampleText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than one path</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In a parallel circuit the current splits between branches and joins up again. Each branch has the full battery voltage across it.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Extra paths make it easier</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A second branch gives the current another way round, so the total resistance goes down.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The rule</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add the reciprocals: 1 ÷ R total = 1 ÷ R1 + 1 ÷ R2.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Finish the job</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">That sum gives 1 ÷ R total, not R total. Divide 1 by it to get the answer.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance_5">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check it makes sense</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The total must be smaller than the smallest resistor.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelResistance">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#ParallelDiagram"/>
+  <hasStep rdf:resource="#Lesson_ParallelResistance_1"/>
+  <hasStep rdf:resource="#Lesson_ParallelResistance_2"/>
+  <hasStep rdf:resource="#Lesson_ParallelResistance_3"/>
+  <hasStep rdf:resource="#Lesson_ParallelResistance_4"/>
+  <hasStep rdf:resource="#Lesson_ParallelResistance_5"/>
+  <hasWorkedExample rdf:resource="#Example_ParallelResistance"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recognise a parallel circuit and find its total resistance.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predict first: will adding a second path raise or lower the total resistance? Change R2 and see.</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelResistance_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There are two paths, so add the reciprocals.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelResistance_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1 ÷ R total = 1 ÷ 4 + 1 ÷ 12 = 0.333</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelResistance_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = 1 ÷ 0.333 = {answer} Ω</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelResistance">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindParallelTotal"/>
+  <hasExampleStep rdf:resource="#Example_ParallelResistance_1"/>
+  <hasExampleStep rdf:resource="#Example_ParallelResistance_2"/>
+  <hasExampleStep rdf:resource="#Example_ParallelResistance_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 4 Ω and a 12 Ω resistor are in parallel. What is the total resistance?</exampleText>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesCurrent_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simplify first</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Replace the two resistors with one that has their total resistance. Now it is an Ohm's law question.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesCurrent_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Then divide</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R total. Use the battery voltage and the total, not just one resistor.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesCurrent_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The same current everywhere</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There is one path, so the current is the same before, between and after the resistors.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesCurrent_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The voltage is shared</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The voltages across the resistors add up to the battery voltage. The bigger resistor takes the bigger share.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_SeriesCurrent">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#SeriesDiagram"/>
+  <hasStep rdf:resource="#Lesson_SeriesCurrent_1"/>
+  <hasStep rdf:resource="#Lesson_SeriesCurrent_2"/>
+  <hasStep rdf:resource="#Lesson_SeriesCurrent_3"/>
+  <hasStep rdf:resource="#Lesson_SeriesCurrent_4"/>
+  <hasWorkedExample rdf:resource="#Example_SeriesCurrent"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the current in a series circuit and say how the voltage is shared.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Make R1 twice as big as R2. How is the battery voltage shared between them?</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesCurrent_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R total = 2 + 3 = 5 Ω</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesCurrent_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = V ÷ R total</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesCurrent_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I = 10 ÷ 5 = {answer} A</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_SeriesCurrent">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindSeriesCurrent"/>
+  <hasExampleStep rdf:resource="#Example_SeriesCurrent_1"/>
+  <hasExampleStep rdf:resource="#Example_SeriesCurrent_2"/>
+  <hasExampleStep rdf:resource="#Example_SeriesCurrent_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 2 Ω and a 3 Ω resistor are in series with a 10 V battery. What current flows?</exampleText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelCurrent_1">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each branch has the full voltage</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Both branches connect straight across the battery, so each has the battery voltage across it.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelCurrent_2">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out each branch</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use I = V ÷ R for each branch separately. The smaller resistor carries the bigger current.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelCurrent_3">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add the branches</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The battery supplies both, so the total current is the sum of the branch currents.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelCurrent_4">
+  <rdf:type rdf:resource="#LessonStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepNumber>
+  <stepTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Another way</stepTitle>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You can also find the total resistance first and use I = V ÷ R total. Both ways give the same answer, so use one to check the other.</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lesson_ParallelCurrent">
+  <rdf:type rdf:resource="#Lesson"/>
+  <illustratedBy rdf:resource="#ParallelDiagram"/>
+  <hasStep rdf:resource="#Lesson_ParallelCurrent_1"/>
+  <hasStep rdf:resource="#Lesson_ParallelCurrent_2"/>
+  <hasStep rdf:resource="#Lesson_ParallelCurrent_3"/>
+  <hasStep rdf:resource="#Lesson_ParallelCurrent_4"/>
+  <hasWorkedExample rdf:resource="#Example_ParallelCurrent"/>
+  <learningGoal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the total current leaving the battery in a parallel circuit.</learningGoal>
+  <tryPrompt rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Make R1 and R2 equal. How does the current split? Now make one of them bigger.</tryPrompt>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelCurrent_1">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">First branch: 12 ÷ 4 = 3 A</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelCurrent_2">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Second branch: 12 ÷ 12 = 1 A</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelCurrent_3">
+  <rdf:type rdf:resource="#ExampleStep"/>
+  <stepNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepNumber>
+  <stepText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Total: 3 + 1 = {answer} A</stepText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Example_ParallelCurrent">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <usesMethod rdf:resource="#FindParallelCurrent"/>
+  <hasExampleStep rdf:resource="#Example_ParallelCurrent_1"/>
+  <hasExampleStep rdf:resource="#Example_ParallelCurrent_2"/>
+  <hasExampleStep rdf:resource="#Example_ParallelCurrent_3"/>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A 4 Ω and a 12 Ω resistor are in parallel across a 12 V battery. What total current leaves the battery?</exampleText>
+  <givenVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenVoltage>
+  <givenR1 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</givenR1>
+  <givenR2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</givenR2>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Volt"/>
+    <rdf:Description rdf:about="#Voltage"/>
+    <rdf:Description rdf:about="#Ampere"/>
+    <rdf:Description rdf:about="#Current"/>
+    <rdf:Description rdf:about="#Ohm"/>
+    <rdf:Description rdf:about="#Resistance"/>
+    <rdf:Description rdf:about="#SingleResistorDiagram"/>
+    <rdf:Description rdf:about="#SeriesDiagram"/>
+    <rdf:Description rdf:about="#ParallelDiagram"/>
+    <rdf:Description rdf:about="#OpenSwitchDiagram"/>
+    <rdf:Description rdf:about="#BatteryAloneDiagram"/>
+    <rdf:Description rdf:about="#CircuitBasics"/>
+    <rdf:Description rdf:about="#OhmsLaw"/>
+    <rdf:Description rdf:about="#RearrangingOhmsLaw"/>
+    <rdf:Description rdf:about="#SeriesResistance"/>
+    <rdf:Description rdf:about="#ParallelResistance"/>
+    <rdf:Description rdf:about="#SeriesCurrent"/>
+    <rdf:Description rdf:about="#ParallelCurrent"/>
+    <rdf:Description rdf:about="#Hint_ConfusedVoltageAndCurrent"/>
+    <rdf:Description rdf:about="#ConfusedVoltageAndCurrent"/>
+    <rdf:Description rdf:about="#Hint_CurrentFlowsToGap"/>
+    <rdf:Description rdf:about="#CurrentFlowsToGap"/>
+    <rdf:Description rdf:about="#Hint_DividedInsteadOfMultiplied"/>
+    <rdf:Description rdf:about="#DividedInsteadOfMultiplied"/>
+    <rdf:Description rdf:about="#Hint_MultipliedInsteadOfDivided"/>
+    <rdf:Description rdf:about="#MultipliedInsteadOfDivided"/>
+    <rdf:Description rdf:about="#Hint_InvertedDivision"/>
+    <rdf:Description rdf:about="#InvertedDivision"/>
+    <rdf:Description rdf:about="#Hint_UsedParallelRule"/>
+    <rdf:Description rdf:about="#UsedParallelRule"/>
+    <rdf:Description rdf:about="#Hint_UsedSeriesRule"/>
+    <rdf:Description rdf:about="#UsedSeriesRule"/>
+    <rdf:Description rdf:about="#Hint_ForgotFinalReciprocal"/>
+    <rdf:Description rdf:about="#ForgotFinalReciprocal"/>
+    <rdf:Description rdf:about="#Hint_AveragedResistors"/>
+    <rdf:Description rdf:about="#AveragedResistors"/>
+    <rdf:Description rdf:about="#Hint_IgnoredAResistor"/>
+    <rdf:Description rdf:about="#IgnoredAResistor"/>
+    <rdf:Description rdf:about="#Hint_BatteryGivesConstantCurrent"/>
+    <rdf:Description rdf:about="#BatteryGivesConstantCurrent"/>
+    <rdf:Description rdf:about="#Hint_CurrentIsUsedUp"/>
+    <rdf:Description rdf:about="#CurrentIsUsedUp"/>
+    <rdf:Description rdf:about="#Hint_MoreResistorsMoreResistance"/>
+    <rdf:Description rdf:about="#MoreResistorsMoreResistance"/>
+    <rdf:Description rdf:about="#FindVoltage_DividedInsteadOfMultiplied_1"/>
+    <rdf:Description rdf:about="#FindVoltage_DividedInsteadOfMultiplied_2"/>
+    <rdf:Description rdf:about="#FindVoltage"/>
+    <rdf:Description rdf:about="#FindVoltage_1"/>
+    <rdf:Description rdf:about="#FindVoltage_2"/>
+    <rdf:Description rdf:about="#FindVoltage_3"/>
+    <rdf:Description rdf:about="#FindVoltage_4"/>
+    <rdf:Description rdf:about="#FindCurrent_MultipliedInsteadOfDivided_1"/>
+    <rdf:Description rdf:about="#FindCurrent_InvertedDivision_1"/>
+    <rdf:Description rdf:about="#FindCurrent"/>
+    <rdf:Description rdf:about="#FindCurrent_1"/>
+    <rdf:Description rdf:about="#FindCurrent_2"/>
+    <rdf:Description rdf:about="#FindCurrent_3"/>
+    <rdf:Description rdf:about="#FindResistance_MultipliedInsteadOfDivided_1"/>
+    <rdf:Description rdf:about="#FindResistance_InvertedDivision_1"/>
+    <rdf:Description rdf:about="#FindResistance"/>
+    <rdf:Description rdf:about="#FindResistance_1"/>
+    <rdf:Description rdf:about="#FindResistance_2"/>
+    <rdf:Description rdf:about="#FindResistance_3"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_UsedParallelRule_1"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_AveragedResistors_1"/>
+    <rdf:Description rdf:about="#FindSeriesTotal"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_1"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_2"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_3"/>
+    <rdf:Description rdf:about="#FindSeriesTotal_4"/>
+    <rdf:Description rdf:about="#FindParallelTotal_UsedSeriesRule_1"/>
+    <rdf:Description rdf:about="#FindParallelTotal_ForgotFinalReciprocal_1"/>
+    <rdf:Description rdf:about="#FindParallelTotal"/>
+    <rdf:Description rdf:about="#FindParallelTotal_1"/>
+    <rdf:Description rdf:about="#FindParallelTotal_2"/>
+    <rdf:Description rdf:about="#FindParallelTotal_3"/>
+    <rdf:Description rdf:about="#FindParallelTotal_4"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_UsedParallelRule_1"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_IgnoredAResistor_1"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_IgnoredAResistor_2"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_MultipliedInsteadOfDivided_1"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_InvertedDivision_1"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_1"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_2"/>
+    <rdf:Description rdf:about="#FindSeriesCurrent_3"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_UsedSeriesRule_1"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_IgnoredAResistor_1"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_IgnoredAResistor_2"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_MultipliedInsteadOfDivided_1"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_InvertedDivision_1"/>
+    <rdf:Description rdf:about="#FindParallelCurrent"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_1"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_2"/>
+    <rdf:Description rdf:about="#FindParallelCurrent_3"/>
+    <rdf:Description rdf:about="#BasicsVoltage_1"/>
+    <rdf:Description rdf:about="#BasicsVoltage_2"/>
+    <rdf:Description rdf:about="#BasicsVoltage_3"/>
+    <rdf:Description rdf:about="#BasicsVoltage"/>
+    <rdf:Description rdf:about="#BasicsOpenSwitch_1"/>
+    <rdf:Description rdf:about="#BasicsOpenSwitch_2"/>
+    <rdf:Description rdf:about="#BasicsOpenSwitch_3"/>
+    <rdf:Description rdf:about="#BasicsOpenSwitch"/>
+    <rdf:Description rdf:about="#BasicsMoreResistance_1"/>
+    <rdf:Description rdf:about="#BasicsMoreResistance_2"/>
+    <rdf:Description rdf:about="#BasicsMoreResistance_3"/>
+    <rdf:Description rdf:about="#BasicsMoreResistance"/>
+    <rdf:Description rdf:about="#BasicsReturn_1"/>
+    <rdf:Description rdf:about="#BasicsReturn_2"/>
+    <rdf:Description rdf:about="#BasicsReturn_3"/>
+    <rdf:Description rdf:about="#BasicsReturn"/>
+    <rdf:Description rdf:about="#BasicsBatteryAlone_1"/>
+    <rdf:Description rdf:about="#BasicsBatteryAlone_2"/>
+    <rdf:Description rdf:about="#BasicsBatteryAlone_3"/>
+    <rdf:Description rdf:about="#BasicsBatteryAlone"/>
+    <rdf:Description rdf:about="#ChoiceAddResistor_1"/>
+    <rdf:Description rdf:about="#ChoiceAddResistor_2"/>
+    <rdf:Description rdf:about="#ChoiceAddResistor_3"/>
+    <rdf:Description rdf:about="#ChoiceAddResistor"/>
+    <rdf:Description rdf:about="#ChoiceCurrentAlongLoop_1"/>
+    <rdf:Description rdf:about="#ChoiceCurrentAlongLoop_2"/>
+    <rdf:Description rdf:about="#ChoiceCurrentAlongLoop_3"/>
+    <rdf:Description rdf:about="#ChoiceCurrentAlongLoop"/>
+    <rdf:Description rdf:about="#ChoiceAddBranch_1"/>
+    <rdf:Description rdf:about="#ChoiceAddBranch_2"/>
+    <rdf:Description rdf:about="#ChoiceAddBranch_3"/>
+    <rdf:Description rdf:about="#ChoiceAddBranch"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics_1"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics_2"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics_3"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics_4"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics_5"/>
+    <rdf:Description rdf:about="#Lesson_CircuitBasics"/>
+    <rdf:Description rdf:about="#Lesson_OhmsLaw_1"/>
+    <rdf:Description rdf:about="#Lesson_OhmsLaw_2"/>
+    <rdf:Description rdf:about="#Lesson_OhmsLaw_3"/>
+    <rdf:Description rdf:about="#Lesson_OhmsLaw_4"/>
+    <rdf:Description rdf:about="#Lesson_OhmsLaw"/>
+    <rdf:Description rdf:about="#Example_OhmsLaw_1"/>
+    <rdf:Description rdf:about="#Example_OhmsLaw_2"/>
+    <rdf:Description rdf:about="#Example_OhmsLaw_3"/>
+    <rdf:Description rdf:about="#Example_OhmsLaw"/>
+    <rdf:Description rdf:about="#Lesson_RearrangingOhmsLaw_1"/>
+    <rdf:Description rdf:about="#Lesson_RearrangingOhmsLaw_2"/>
+    <rdf:Description rdf:about="#Lesson_RearrangingOhmsLaw_3"/>
+    <rdf:Description rdf:about="#Lesson_RearrangingOhmsLaw_4"/>
+    <rdf:Description rdf:about="#Lesson_RearrangingOhmsLaw"/>
+    <rdf:Description rdf:about="#Example_RearrangingOhmsLaw_1"/>
+    <rdf:Description rdf:about="#Example_RearrangingOhmsLaw_2"/>
+    <rdf:Description rdf:about="#Example_RearrangingOhmsLaw_3"/>
+    <rdf:Description rdf:about="#Example_RearrangingOhmsLaw"/>
+    <rdf:Description rdf:about="#Lesson_SeriesResistance_1"/>
+    <rdf:Description rdf:about="#Lesson_SeriesResistance_2"/>
+    <rdf:Description rdf:about="#Lesson_SeriesResistance_3"/>
+    <rdf:Description rdf:about="#Lesson_SeriesResistance"/>
+    <rdf:Description rdf:about="#Example_SeriesResistance_1"/>
+    <rdf:Description rdf:about="#Example_SeriesResistance_2"/>
+    <rdf:Description rdf:about="#Example_SeriesResistance_3"/>
+    <rdf:Description rdf:about="#Example_SeriesResistance"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance_1"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance_2"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance_3"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance_4"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance_5"/>
+    <rdf:Description rdf:about="#Lesson_ParallelResistance"/>
+    <rdf:Description rdf:about="#Example_ParallelResistance_1"/>
+    <rdf:Description rdf:about="#Example_ParallelResistance_2"/>
+    <rdf:Description rdf:about="#Example_ParallelResistance_3"/>
+    <rdf:Description rdf:about="#Example_ParallelResistance"/>
+    <rdf:Description rdf:about="#Lesson_SeriesCurrent_1"/>
+    <rdf:Description rdf:about="#Lesson_SeriesCurrent_2"/>
+    <rdf:Description rdf:about="#Lesson_SeriesCurrent_3"/>
+    <rdf:Description rdf:about="#Lesson_SeriesCurrent_4"/>
+    <rdf:Description rdf:about="#Lesson_SeriesCurrent"/>
+    <rdf:Description rdf:about="#Example_SeriesCurrent_1"/>
+    <rdf:Description rdf:about="#Example_SeriesCurrent_2"/>
+    <rdf:Description rdf:about="#Example_SeriesCurrent_3"/>
+    <rdf:Description rdf:about="#Example_SeriesCurrent"/>
+    <rdf:Description rdf:about="#Lesson_ParallelCurrent_1"/>
+    <rdf:Description rdf:about="#Lesson_ParallelCurrent_2"/>
+    <rdf:Description rdf:about="#Lesson_ParallelCurrent_3"/>
+    <rdf:Description rdf:about="#Lesson_ParallelCurrent_4"/>
+    <rdf:Description rdf:about="#Lesson_ParallelCurrent"/>
+    <rdf:Description rdf:about="#Example_ParallelCurrent_1"/>
+    <rdf:Description rdf:about="#Example_ParallelCurrent_2"/>
+    <rdf:Description rdf:about="#Example_ParallelCurrent_3"/>
+    <rdf:Description rdf:about="#Example_ParallelCurrent"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SingleResistorCircuit"/>
+    <rdf:Description rdf:about="#SeriesCircuit"/>
+    <rdf:Description rdf:about="#ParallelCircuit"/>
+    <rdf:Description rdf:about="#OpenCircuit"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#FormulaMisconception"/>
+    <rdf:Description rdf:about="#CircuitMisconception"/>
+    <rdf:Description rdf:about="#ConceptualMisconception"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Concept"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#Question"/>
+    <rdf:Description rdf:about="#Hint"/>
+    <rdf:Description rdf:about="#Learner"/>
+    <rdf:Description rdf:about="#Circuit"/>
+    <rdf:Description rdf:about="#Lesson"/>
+    <rdf:Description rdf:about="#LessonStep"/>
+    <rdf:Description rdf:about="#WorkedExample"/>
+    <rdf:Description rdf:about="#ExampleStep"/>
+    <rdf:Description rdf:about="#QuestionType"/>
+    <rdf:Description rdf:about="#ErrorPattern"/>
+    <rdf:Description rdf:about="#AnswerOption"/>
+    <rdf:Description rdf:about="#Quantity"/>
+    <rdf:Description rdf:about="#Unit"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

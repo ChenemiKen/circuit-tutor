@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Circuit Tutor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="{{ url_for('home') }}">Circuit Tutor</a>
+  <nav aria-label="Main">
+    {% for end, name in [('lessons', 'Lessons'), ('learn', 'Practise'), ('progress', 'Progress')] %}
+    <a href="{{ url_for(end) }}" {% if request.endpoint == end or (end == 'lessons' and request.endpoint == 'lesson') %}aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+</body>
+</html>

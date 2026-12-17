@@ -1,0 +1,49 @@
+{% macro resistor(x, y, name, value, vertical=False) %}
+  {% if vertical %}
+  <rect x="{{ x - 11 }}" y="{{ y - 28 }}" width="22" height="56" class="part"/>
+  <text x="{{ x + 20 }}" y="{{ y - 2 }}">{{ name }}</text><text x="{{ x + 20 }}" y="{{ y + 16 }}" class="value">{{ value }}</text>
+  {% else %}
+  <rect x="{{ x - 28 }}" y="{{ y - 11 }}" width="56" height="22" class="part"/>
+  <text x="{{ x }}" y="{{ y - 20 }}" text-anchor="middle">{{ name }} <tspan class="value">{{ value }}</tspan></text>
+  {% endif %}
+{% endmacro %}
+
+{% macro circuit(q) %}{{ diagram(q.circuit, q.values, q.unit, q.options) }}{% endmacro %}
+
+{% macro diagram(circuit, v, unit="", plain=False) %}
+{% set r1 = (v.R1 | number ~ ' Ω') if v.R1 else ('? Ω' if not plain else '') %}
+{% set r2 = (v.R2 | number ~ ' Ω') if v.R2 else '' %}
+{% set kind = {'SingleResistorDiagram': 'one resistor', 'SeriesDiagram': 'two resistors in series', 'ParallelDiagram': 'two resistors in parallel', 'OpenSwitchDiagram': 'one resistor and an open switch', 'BatteryAloneDiagram': 'nothing'}[circuit] %}
+<svg class="circuit" viewBox="0 0 400 210" role="img" aria-label="Circuit diagram: a battery connected to {{ kind }}">
+  {% if circuit == 'BatteryAloneDiagram' %}
+  <path class="wire" d="M60 90V50H120M60 110V170H120"/><circle class="end" cx="125" cy="50" r="5"/><circle class="end" cx="125" cy="170" r="5"/>
+  {% elif circuit == 'OpenSwitchDiagram' %}
+  <path class="wire" d="M60 90V50H340V170H235M165 170H60V110M170 170 226 138"/><circle class="node" cx="168" cy="170" r="4"/><circle class="node" cx="234" cy="170" r="4"/>
+  {{ resistor(200, 50, 'R', r1) }}<text x="200" y="198" text-anchor="middle">open switch</text>
+  {% elif circuit == 'ParallelDiagram' %}
+  <path class="wire" d="M60 90V40H320V170H60V110M200 40V170"/>
+  {{ resistor(200, 105, 'R1', r1, True) }}{{ resistor(320, 105, 'R2', r2, True) }}
+  <circle class="node" cx="200" cy="40" r="4"/><circle class="node" cx="200" cy="170" r="4"/>
+  {% else %}
+  <path class="wire" d="M60 90V50H340V170H60V110"/>
+  {% if circuit == 'SeriesDiagram' %}{{ resistor(140, 50, 'R1', r1) }}{{ resistor(260, 50, 'R2', r2) }}
+  {% else %}{{ resistor(200, 50, 'R', r1) }}{% endif %}
+  {% endif %}
+  <path class="cell" d="M40 90H80"/><path class="cell thick" d="M50 110H70"/>
+  {% if v.V or unit == 'V' %}<text x="90" y="105" class="value">{{ (v.V | number) if v.V else '?' }} V</text>{% endif %}
+  {% if v.I or unit == 'A' %}<path class="arrow" d="M174 170h-24m8-6-8 6 8 6"/><text x="162" y="196" text-anchor="middle" class="value">I = {{ (v.I | number) if v.I else '?' }} A</text>{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro meters(l, tutor) %}
+<ul class="meters">
+  {% for id in k.order %}
+  {% set p = l.mastery[id] %}
+  {% set state = 'Mastered' if p >= MASTERED else ('In progress' if tutor.unlocked(l, id) else 'Locked') %}
+  <li class="{{ state | lower | replace(' ', '-') }}">
+    <span class="name">{{ k.concepts[id].label }}</span><span class="state">{{ state }}</span>
+    <meter min="0" max="1" value="{{ '%.2f' | format(p) }}" aria-label="{{ k.concepts[id].label }}: {{ (p * 100) | round | int }}%">{{ (p * 100) | round | int }}%</meter>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

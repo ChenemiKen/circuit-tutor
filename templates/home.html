@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Start{% endblock %}
+{% block main %}
+<section class="intro">
+  <h1>Learn how electric circuits work</h1>
+  <p class="lead">Short lessons on voltage, current, resistance and Ohm's law, then series and parallel circuits. Try each idea on a live circuit, practise it, and get help with the exact step that went wrong.</p>
+  <p><a class="button" href="{{ url_for('learn') }}">Start learning</a> <a class="second" href="{{ url_for('lessons') }}">See all lessons</a></p>
+  <p class="quiet">No account needed. The tutor uses one cookie to keep your place, does not ask for your name, and forgets your answers when you reset or after two hours without use.</p>
+</section>
+{% endblock %}

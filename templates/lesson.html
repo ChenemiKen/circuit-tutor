@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% from '_macros.html' import diagram with context %}
+{% block title %}{{ c.label }}{% endblock %}
+{% block main %}
+<p class="topic">Lesson {{ k.order.index(c.id) + 1 }} of {{ k.order | length }}</p>
+<h1>{{ c.label }}</h1>
+<p class="lead">{{ c.lesson.goal }}</p>
+<div class="columns lesson">
+<div>
+<section class="card">
+  <ol class="ideas">{% for title, text in c.lesson.steps %}<li><h2>{{ title }}</h2><p>{{ text }}</p></li>{% endfor %}</ol>
+  <p class="formula key">{{ c.formula }}</p>
+</section>
+{% if c.lesson.example %}
+<section class="card"><h2>Worked example</h2><p>{{ c.lesson.example }}</p>
+  <ol>{% for line in c.lesson.working %}<li>{{ line }}</li>{% endfor %}</ol></section>
+{% endif %}
+</div>
+<section class="card" id="try"><h2>Try it yourself</h2>
+  <p>{{ c.lesson.prompt }}</p>
+  {{ diagram('OpenSwitchDiagram' if not closed else c.lesson.circuit, values, '', True) }}
+  <table><caption class="hide">Values in this circuit</caption>{% for label, value, unit in rows %}<tr><th scope="row">{{ label }}</th><td>{{ value | number }} {{ unit }}</td></tr>{% endfor %}</table>
+  <form method="get" action="{{ url_for('lesson', topic=c.id) }}#try" class="dials">
+    <label>Battery (V) <input name="v" inputmode="decimal" value="{{ values.V | number }}" maxlength="8"></label>
+    <label>{{ 'R1' if values.R2 else 'Resistor' }} (Ω) <input name="r1" inputmode="decimal" value="{{ values.R1 | number }}" maxlength="8"></label>
+    {% if values.R2 %}<label>R2 (Ω) <input name="r2" inputmode="decimal" value="{{ values.R2 | number }}" maxlength="8"></label>{% endif %}
+    {% if c.id == 'CircuitBasics' %}<label>Switch <select name="switch"><option value="closed">Closed</option><option value="open" {% if not closed %}selected{% endif %}>Open</option></select></label>{% endif %}
+    {% if problem %}<p class="error" role="alert">{{ problem }}</p>{% endif %}
+    <button class="quiet-button">Update the circuit</button>
+  </form>
+</section>
+</div>
+<form method="post" action="{{ url_for('lesson_done', topic=c.id) }}"><input type="hidden" name="token" value="{{ token }}"><button>{{ 'Practise this topic' if due else 'Go to practice' }}</button></form>
+{% endblock %}

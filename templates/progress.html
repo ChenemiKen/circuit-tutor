@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from '_macros.html' import meters with context %}
+{% block title %}Progress{% endblock %}
+{% block main %}
+<h1>{{ 'You have mastered every topic' if not l.question else 'Your progress' }}</h1>
+{% set right = l.history | selectattr(1) | list | length %}
+<p class="lead">{% if l.history %}You got {{ right }} of {{ l.history | length }} question{{ '' if l.history | length == 1 else 's' }} right first time.{% else %}Answer a question to see your progress here.{% endif %}</p>
+<div class="columns even">
+<section><h2>Topics</h2>{{ meters(l, tutor) }}<p class="quiet">The bars show the tutor's estimate of how well you know each topic. A topic counts as mastered at {{ (MASTERED * 100) | int }}%.</p></section>
+<section><h2>Mistakes to work on</h2>
+  {% if l.active %}<ul class="plain">{% for m in l.active %}<li><strong>{{ k.misconceptions[m].label }}</strong><br>{{ k.misconceptions[m].hint }}</li>{% endfor %}</ul>
+  {% else %}<p>None at the moment.</p>{% endif %}
+  {% if l.cleared %}<h2>Mistakes you have fixed</h2><ul class="plain">{% for m in l.cleared | unique %}<li>✓ {{ k.misconceptions[m].label }}</li>{% endfor %}</ul>{% endif %}
+</section>
+</div>
+{% if l.question %}<p><a class="button" href="{{ url_for('learn') }}">Keep learning</a></p>{% endif %}
+<form method="post" action="{{ url_for('reset') }}"><input type="hidden" name="token" value="{{ token }}"><button class="plain-button">Clear my answers and start again</button></form>
+{% endblock %}

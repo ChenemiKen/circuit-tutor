@@ -1,0 +1,80 @@
+{
+  "teaching": {
+    "lessons": 7,
+    "lesson_steps": 29,
+    "worked_examples": 6,
+    "mistakes_with_lesson_hint_and_question": 13,
+    "mistakes_with_only_one_question": [
+      "CurrentFlowsToGap",
+      "MoreResistorsMoreResistance"
+    ]
+  },
+  "diagnosis": {
+    "3 significant figures": {
+      "total": 66,
+      "correct": 66,
+      "wrong_cause": 0,
+      "no_cause": 0,
+      "marked_right": 0
+    },
+    "2 decimal places": {
+      "total": 66,
+      "correct": 66,
+      "wrong_cause": 0,
+      "no_cause": 0,
+      "marked_right": 0
+    },
+    "1 decimal place": {
+      "total": 66,
+      "correct": 43,
+      "wrong_cause": 0,
+      "no_cause": 23,
+      "marked_right": 0
+    }
+  },
+  "false_alarms": {
+    "random_wrong_answers": 4789,
+    "given_a_cause": 33
+  },
+  "simulated": {
+    "adaptive": {
+      "learners": 2600,
+      "finished": 2449,
+      "median_questions": 10,
+      "mean_gap": 1.33
+    },
+    "random": {
+      "learners": 2600,
+      "finished": 1847,
+      "median_questions": 15,
+      "mean_gap": 6.33
+    }
+  },
+  "speed": {
+    "lesson": {
+      "median_ms": 2.31,
+      "p95_ms": 3.4
+    },
+    "page": {
+      "median_ms": 1.96,
+      "p95_ms": 2.98
+    },
+    "answer": {
+      "median_ms": 1.76,
+      "p95_ms": 2.29
+    }
+  },
+  "reasoner_seconds": [
+    9.9,
+    11.48,
+    11.31,
+    10.24,
+    10.48
+  ],
+  "counts": {
+    "questions": 32,
+    "misconceptions": 13,
+    "concepts": 7,
+    "error_patterns": 66
+  }
+}
